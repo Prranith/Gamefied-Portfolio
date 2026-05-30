@@ -1,0 +1,6 @@
+{
+  "name": "The Memory Palace",
+  "description": "An immersive, cinematic portfolio exploring the engineering, research, and projects of Prranith Swargam.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

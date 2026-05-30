@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+/* Force standard lining numbers globally across all classical editorial fonts */
+* {
+  font-variant-numeric: lining-nums;
+  -moz-font-feature-settings: "lnum" 1;
+  -webkit-font-feature-settings: "lnum" 1;
+  font-feature-settings: "lnum" 1;
+}
+
+@theme {
+  --color-palace-void: #0A0705;
+  --color-palace-stone: #1C1510;
+  --color-palace-wall: #2B2018;
+  --color-palace-marble: #F2EAD8;
+  --color-palace-marble-dark: #D4C9B0;
+  --color-palace-gold: #C9A84C;
+  --color-palace-gold-bright: #F0CC6A;
+  --color-palace-gold-deep: #8A6520;
+  --color-palace-crimson: #7A1F1F;
+  --color-palace-amber: #E8922A;
+  --color-palace-cream: #FAF3E0;
+  --color-palace-ghost: rgba(250, 243, 224, 0.06);
+
+  --font-display: "Cinzel Decorative", serif;
+  --font-sub: "Playfair Display", serif;
+  --font-serif: "EB Garamond", serif;
+  --font-accent: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "EB Garamond", serif;
+}
+
+/* Custom Palace Textures & Layout Classes */
+:root {
+  --bg: #0A0705;
+  --surface: #1C1510;
+  --border: rgba(201, 168, 76, 0.3);
+  --accent: #C9A84C;
+  --text-primary: #FAF3E0;
+  --text-secondary: #D4C9B0;
+  --f-sans: 'EB Garamond', serif;
+  --f-mono: 'JetBrains Mono', monospace;
+
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: #FAF3E0;
+  background-color: #0A0705;
+  font-family: 'EB Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(60, 35, 15, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 30%, rgba(40, 25, 10, 0.18) 0%, transparent 50%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.003) 0px, transparent 2px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.003) 0px, transparent 2px
+    );
+}
+
+/* Scroll snap classes */
+.snap-parent {
+  scroll-snap-type: y mandatory;
+  height: 100vh;
+  overflow-y: scroll;
+}
+
+.snap-child {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* Ornate Gold Shimmer Text and Background */
+@keyframes gold-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(90deg, #8A6520 0%, #C9A84C 25%, #F0CC6A 50%, #C9A84C 75%, #8A6520 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gold-shimmer 5s linear infinite;
+}
+
+.gold-shimmer-bg {
+  background: linear-gradient(135deg, #8A6520 0%, #C9A84C 30%, #FAF3E0 50%, #F0CC6A 70%, #5E4315 100%);
+  background-size: 200% auto;
+  animation: gold-shimmer 6s linear infinite;
+}
+
+/* Material Textures */
+.texture-marble {
+  background: linear-gradient(135deg, #1C1510 0%, #0A0705 100%);
+  border: 1px solid rgba(201, 168, 76, 0.25);
+  box-shadow: inset 0 0 15px rgba(201, 168, 76, 0.05);
+}
+
+.texture-stone {
+  background-color: #1C1510;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background-image: 
+    linear-gradient(rgba(201, 168, 76, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.02) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.texture-gold {
+  background: linear-gradient(135deg, #8A6520 0%, #C9A84C 30%, #FAF3E0 50%, #C9A84C 70%, #8A6520 100%);
+  border: 1.5px solid #F0CC6A;
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.25);
+}
+
+.texture-parchment {
+  background: radial-gradient(ellipse at 50% 50%, #FAF3E0 0%, #EFE3C0 70%, #E8D8A8 100%);
+  color: #2B1A0A;
+  border: 1px solid #C9A84C;
+  box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.texture-dark-wood {
+  background-color: #150E0A;
+  border: 1px solid rgba(201, 168, 76, 0.2);
+  background-image: 
+    linear-gradient(rgba(201, 168, 76, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 168, 76, 0.015) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* Palace Chandelier / Light Beam Effect */
+@keyframes light-flicker {
+  0%   { opacity: 0.65; transform: scaleX(0.96); }
+  25%  { opacity: 0.85; transform: scaleX(1.02); }
+  50%  { opacity: 0.70; transform: scaleX(0.98); }
+  75%  { opacity: 0.95; transform: scaleX(1.00); }
+  100% { opacity: 0.80; transform: scaleX(0.95); }
+}
+
+.light-cone {
+  background: conic-gradient(
+    from 180deg at 50% 0%,
+    transparent 80deg,
+    rgba(232, 146, 42, 0.04) 95deg,
+    rgba(240, 204, 106, 0.12) 100deg,
+    rgba(232, 146, 42, 0.04) 105deg,
+    transparent 120deg
+  );
+  animation: light-flicker 5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+/* Warm Torch animation */
+@keyframes plasma-bounce {
+  0% { transform: scaleX(0.9) scaleY(0.9) rotate(-1deg); filter: blur(1px); }
+  50% { transform: scaleX(1.15) scaleY(1.1) rotate(1deg); filter: blur(1.8px); }
+  100% { transform: scaleX(0.85) scaleY(1.2) rotate(-0.5deg); filter: blur(1.3px); }
+}
+
+.torch-flame {
+  width: 10px;
+  height: 26px;
+  border-radius: 50% 50% 20% 20%;
+  background: linear-gradient(to top, #7A1F1F, #E8922A, #F0CC6A, rgba(254, 243, 199, 0.95));
+  filter: blur(1px);
+  animation: plasma-bounce 0.18s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Elegant Marble Floor Reflection */
+.marble-floor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20%;
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(242, 234, 216, 0.07) 0px, rgba(232, 222, 200, 0.04) 1px,
+    rgba(245, 237, 216, 0.07) 2px, transparent 3px, transparent 18px
+  ), linear-gradient(to bottom, rgba(242, 234, 216, 0.04), rgba(212, 201, 176, 0.09));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.marble-floor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(10, 7, 5, 0) 0%, rgba(10, 7, 5, 0.85) 100%);
+}
+
+.marble-reflection {
+  transform: scaleY(-1);
+  opacity: 0.12;
+  filter: blur(8px) brightness(0.65);
+  mask-image: linear-gradient(to bottom, transparent 30%, black 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 30%, black 100%);
+  pointer-events: none;
+}
