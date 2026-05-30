@@ -61,6 +61,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
   const [panelOpen, setPanelOpen] = useState<boolean>(true);
   const [manualOpen, setManualOpen] = useState<boolean>(true);
   const [oracleOpen, setOracleOpen] = useState<boolean>(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState<boolean>(false);
   const [panelWidth, setPanelWidth] = useState<number>(480);
   const [isResizing, setIsResizing] = useState<boolean>(false);
 
@@ -2651,7 +2652,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
       {/* --- FLOATING CONTROLS HUD --- */}
 
       {/* Real-time active Room Pinned Plate top center */}
-      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-30 px-6 py-3 bg-palace-stone/95 border border-palace-gold/30 rounded shadow-[0_12px_40px_rgba(0,0,0,0.9)] flex flex-col items-center gap-1 backdrop-blur-md text-center pointer-events-none w-[280px] md:w-[320px]">
+      <div className="fixed top-6 left-1/2 -translate-x-1/2 z-30 px-4 md:px-6 py-2.5 md:py-3 bg-palace-stone/95 border border-palace-gold/30 rounded shadow-[0_12px_40px_rgba(0,0,0,0.9)] flex flex-col items-center gap-1 backdrop-blur-md text-center pointer-events-none w-[90%] max-w-[280px] md:max-w-[320px]">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-palace-amber animate-ping" />
           <h1 className="font-display text-[11px] md:text-sm tracking-[0.25rem] text-palace-gold-bright uppercase leading-none font-bold">
@@ -2671,7 +2672,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
       )}
 
       {/* --- UNIFIED LEFT SIDEBAR HUD --- */}
-      <div className="fixed left-6 top-6 bottom-6 z-30 flex flex-col gap-3 w-64 md:w-72 pointer-events-none select-none">
+      <div className="fixed left-6 top-6 bottom-6 z-30 hidden md:flex flex-col gap-3 w-64 md:w-72 pointer-events-none select-none">
 
         {/* Ornate Title Plaque (Banner Title) */}
         <div className="bg-[#140e0a]/95 border-2 border-palace-gold/45 py-2.5 px-4.5 shadow-[0_10px_35px_rgba(0,0,0,0.85)] rounded text-center pointer-events-auto w-full transition-all duration-350 flex-shrink-0 relative overflow-hidden flex flex-col items-center justify-center">
@@ -2770,7 +2771,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
 
 
       {/* --- INTEGRATED TOP-DOWN MINIMAP --- */}
-      <div className="fixed bottom-6 right-6 z-40 bg-palace-stone/95 border border-palace-gold/30 rounded shadow-[0_15px_40px_rgba(0,0,0,0.95)] p-2.5 flex flex-col items-center pointer-events-auto">
+      <div className="fixed bottom-6 right-6 z-40 bg-palace-stone/95 border border-palace-gold/30 rounded shadow-[0_15px_40px_rgba(0,0,0,0.95)] p-2.5 hidden md:flex flex-col items-center pointer-events-auto">
         <div className="flex items-center gap-1.5 mb-1.5 z-10 w-full justify-between">
           <span className="font-display text-[9px] tracking-wider text-palace-gold font-black uppercase">
             Symmetrical Top-down Map
@@ -2874,14 +2875,14 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
             </button>
 
             {/* Scrollable Modal Content */}
-            <div className="flex-1 overflow-y-auto no-scrollbar px-6 py-10 md:px-12 md:py-12 flex flex-col gap-8">
+            <div className="flex-1 overflow-y-auto no-scrollbar px-4 py-6 md:px-12 md:py-12 flex flex-col gap-6 md:gap-8">
 
               {/* Room Header Banner */}
               <div className="text-center mt-6 select-none">
-                <p className="font-accent text-sm tracking-[0.25em] text-palace-gold uppercase leading-normal font-extrabold">
+                <p className="font-accent text-xs md:text-sm tracking-[0.25em] text-palace-gold uppercase leading-normal font-extrabold">
                   CHAMBER {ROOMS_CONFIG.find(r => r.id === avatarRoom)?.num || 1} — ACTIVE
                 </p>
-                <h2 className="font-display text-[25px] md:text-[28px] text-palace-gold-bright uppercase tracking-[0.08em] leading-tight mt-2.5 gold-shimmer-text">
+                <h2 className="font-display text-[19px] sm:text-[22px] md:text-[28px] text-palace-gold-bright uppercase tracking-[0.08em] leading-tight mt-2.5 gold-shimmer-text">
                   {getRoomTitle(avatarRoom)}
                 </h2>
                 <div className="h-[1.5px] w-36 bg-gradient-to-r from-transparent via-palace-gold to-transparent mx-auto my-4.5" />
@@ -2930,7 +2931,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
                   </div>
 
                   {/* Quick credentials navigation links */}
-                  <div className="grid grid-cols-2 gap-4 mt-2 font-accent uppercase text-[12.5px] font-bold tracking-wider">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2 font-accent uppercase text-[12.5px] font-bold tracking-wider">
                     <a
                       href={RESUME.personal.linkedin}
                       target="_blank"
@@ -3025,7 +3026,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
                           {wing.icon}
                         </div>
                         <div className="flex-1 min-w-0 space-y-1">
-                          <div className="flex items-center justify-between">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
                             <h5 className="font-display text-[13.5px] text-palace-gold-bright group-hover:text-white uppercase tracking-wider font-extrabold transition-colors">
                               {wing.title}
                             </h5>
@@ -3147,7 +3148,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
                       <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-palace-gold/10 to-transparent rounded-bl-full pointer-events-none" />
 
                       {/* Header containing Duration & Location */}
-                      <div className="flex justify-between items-start border-b border-white/5 pb-3">
+                      <div className="flex flex-col sm:flex-row justify-between sm:items-start border-b border-white/5 pb-3 gap-3">
                         <div>
                           <p className="font-accent text-[11px] text-palace-gold-bright tracking-widest uppercase font-black leading-none mb-2 select-none">
                             {job.duration} &nbsp;·&nbsp; {job.location}
@@ -3328,7 +3329,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
                       </div>
 
                       <div className="p-6 flex flex-col justify-between gap-4 bg-black/45">
-                        <div className="flex justify-between items-start border-b border-white/5 pb-4">
+                        <div className="flex flex-col sm:flex-row justify-between sm:items-start border-b border-white/5 pb-4 gap-3">
                           <div className="w-12 h-12 rounded-full bg-[#140e0a] border-2 border-palace-gold flex items-center justify-center shadow shrink-0">
                             {ach.id === "lc-guardian" ? (
                               <Trophy className="w-5.5 h-5.5 text-palace-gold-bright animate-pulse" />
@@ -3337,7 +3338,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
                             )}
                           </div>
 
-                          <div className="text-right">
+                          <div className="text-left sm:text-right">
                             <span className="font-accent text-[9.5px] text-[#FAF3E0]/50 tracking-widest uppercase font-bold block">
                               Conferred By
                             </span>
@@ -3551,7 +3552,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
       {!panelOpen && (
         <button
           onClick={() => setPanelOpen(true)}
-          className="fixed top-6 right-6 z-40 px-4.5 py-2.5 bg-palace-stone/95 border border-palace-gold/30 hover:border-white text-palace-gold-bright hover:text-[#FAF3E0] rounded shadow-[0_12px_40px_rgba(0,0,0,0.9)] flex items-center gap-2 cursor-pointer select-none transition-all uppercase tracking-wider font-accent text-xs font-bold"
+          className="fixed top-6 right-6 z-40 px-4.5 py-2.5 bg-palace-stone/95 border border-palace-gold/30 hover:border-white text-palace-gold-bright hover:text-[#FAF3E0] rounded shadow-[0_12px_40px_rgba(0,0,0,0.9)] hidden md:flex items-center gap-2 cursor-pointer select-none transition-all uppercase tracking-wider font-accent text-xs font-bold"
         >
           <BookOpen className="w-4.5 h-4.5" />
           <span>Inspect Chamber Dossier</span>
@@ -3634,6 +3635,100 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
                   ASK
                 </button>
               </form>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* --- MOBILE FLOATING BOTTOM HUD --- */}
+      <div className="fixed bottom-6 left-4 right-4 z-40 md:hidden flex justify-between gap-2.5 pointer-events-auto">
+        <button
+          onClick={() => setPanelOpen(true)}
+          className="flex-1 py-3.5 px-3 bg-[#1C1510]/95 border border-palace-gold/30 hover:border-palace-gold rounded font-accent uppercase text-[10.5px] font-extrabold tracking-widest text-palace-gold-bright flex items-center justify-center gap-1.5 shadow-2xl backdrop-blur-md cursor-pointer select-none active:scale-95 transition-all"
+        >
+          <BookOpen className="w-3.5 h-3.5 shrink-0" />
+          <span>Dossier</span>
+        </button>
+        <button
+          onClick={() => setOracleOpen(true)}
+          className="flex-1 py-3.5 px-3 bg-[#7A1F1F]/95 border border-palace-gold/30 hover:border-palace-gold rounded font-accent uppercase text-[10.5px] font-extrabold tracking-widest text-[#FAF3E0] flex items-center justify-center gap-1.5 shadow-2xl backdrop-blur-md cursor-pointer select-none active:scale-95 transition-all"
+        >
+          <Sparkles className="w-3.5 h-3.5 shrink-0 animate-pulse text-palace-gold-bright" />
+          <span>Oracle</span>
+        </button>
+        <button
+          onClick={() => setMobileNavOpen(true)}
+          className="flex-1 py-3.5 px-3 bg-[#140e0a]/95 border border-palace-gold/35 hover:border-white rounded font-accent uppercase text-[10.5px] font-extrabold tracking-widest text-palace-gold flex items-center justify-center gap-1.5 shadow-2xl backdrop-blur-md cursor-pointer select-none active:scale-95 transition-all"
+        >
+          <Compass className="w-3.5 h-3.5 shrink-0" />
+          <span>Chambers</span>
+        </button>
+      </div>
+
+      {/* --- MOBILE TELEPORT CHAMBERS DRAWER --- */}
+      {mobileNavOpen && (
+        <div className="fixed inset-0 z-50 md:hidden bg-black/85 backdrop-blur-md flex items-end justify-center pointer-events-auto select-none">
+          <div className="w-full bg-[#1C1510]/98 border-t-2 border-palace-gold/45 rounded-t-2xl shadow-[0_-12px_45px_rgba(0,0,0,0.95)] max-h-[85vh] overflow-y-auto no-scrollbar flex flex-col p-6 space-y-6 animate-slideUp">
+            
+            {/* Header Plaque inside Drawer */}
+            <div className="flex items-center justify-between border-b border-palace-gold/20 pb-4">
+              <div className="flex items-center gap-2.5">
+                <Compass className="w-5 h-5 text-palace-gold-bright animate-spin" style={{ animationDuration: "12s" }} />
+                <div>
+                  <h3 className="font-display text-xs tracking-[0.16em] text-palace-gold-bright uppercase leading-none font-bold">Chamber Teleport</h3>
+                  <p className="text-[9.5px] font-accent text-[#FAF3E0]/50 tracking-wider mt-1.5 uppercase font-bold">Select destination threshold</p>
+                </div>
+              </div>
+              <button
+                onClick={() => setMobileNavOpen(false)}
+                className="p-1.5 rounded border border-palace-gold/20 text-palace-gold hover:text-white transition-all cursor-pointer select-none"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Chambers grid */}
+            <div className="grid grid-cols-1 gap-2">
+              {ROOMS_CONFIG.map((rc) => {
+                const r = {
+                  1: { name: "Grand Entrance", desc: "Credentials, contacts and summary plaque" },
+                  2: { name: "Education Library", desc: "Scholarly degrees and curriculum details" },
+                  3: { name: "Experience Hall", desc: "Sentinel360 C++ and corporate projects logs" },
+                  4: { name: "Publications Wing", desc: "Published earth engine and Windows security monographs" },
+                  5: { name: "Skills Chamber", desc: "AI models, developer frameworks & tools lexicon" },
+                  6: { name: "Projects Hall", desc: "AutonomousDelivery rover & ML web segmentations" },
+                  7: { name: "Achievements Hall", desc: "LeetCode Guardian and epitomes hackathon honors" },
+                  8: { name: "Contact Chamber", desc: "Draft a post ledger background message" },
+                  9: { name: "Reflection Sanctuary", desc: "Digital architect final conceptual thoughts" }
+                }[rc.num] || { name: rc.name, desc: "" };
+                const isActive = avatarRoom === rc.id;
+                return (
+                  <button
+                    key={rc.id}
+                    onClick={() => {
+                      triggerTeleport(rc.id);
+                      setMobileNavOpen(false);
+                    }}
+                    className={`w-full text-left px-4 py-3 rounded border transition-all cursor-pointer select-none flex items-start gap-3.5 ${isActive
+                      ? "bg-gradient-to-r from-palace-crimson/95 to-[#4A1010]/95 border-palace-gold text-[#FAF3E0] shadow-[0_4px_12px_rgba(122,31,31,0.35)] font-bold"
+                      : "bg-black/40 border-palace-gold/25 text-palace-cream hover:bg-black/75 hover:border-palace-gold/45"
+                      }`}
+                  >
+                    <span className="font-display font-black text-sm text-palace-gold-bright pt-0.5 select-none">
+                      0{rc.num}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-display text-[12.5px] uppercase font-bold tracking-wider leading-none">
+                        {r.name}
+                      </h4>
+                      <p className={`text-[10px] font-serif leading-tight mt-1 truncate ${isActive ? "text-[#FAF3E0]/70" : "text-palace-cream/50"}`}>
+                        {r.desc}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
           </div>
