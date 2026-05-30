@@ -2672,7 +2672,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
       )}
 
       {/* --- UNIFIED LEFT SIDEBAR HUD --- */}
-      <div className="fixed left-6 top-6 bottom-6 z-30 hidden md:flex flex-col gap-3 w-64 md:w-72 pointer-events-none select-none">
+      <div className="desktop-hud-sidebar fixed left-6 top-6 bottom-6 z-30 flex-col gap-3 w-64 md:w-72 pointer-events-none select-none">
 
         {/* Ornate Title Plaque (Banner Title) */}
         <div className="bg-[#140e0a]/95 border-2 border-palace-gold/45 py-2.5 px-4.5 shadow-[0_10px_35px_rgba(0,0,0,0.85)] rounded text-center pointer-events-auto w-full transition-all duration-350 flex-shrink-0 relative overflow-hidden flex flex-col items-center justify-center">
@@ -2771,7 +2771,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
 
 
       {/* --- INTEGRATED TOP-DOWN MINIMAP --- */}
-      <div className="fixed bottom-6 right-6 z-40 bg-palace-stone/95 border border-palace-gold/30 rounded shadow-[0_15px_40px_rgba(0,0,0,0.95)] p-2.5 hidden md:flex flex-col items-center pointer-events-auto">
+      <div className="desktop-hud-minimap fixed bottom-6 right-6 z-40 bg-palace-stone/95 border border-palace-gold/30 rounded shadow-[0_15px_40px_rgba(0,0,0,0.95)] p-2.5 flex-col items-center pointer-events-auto">
         <div className="flex items-center gap-1.5 mb-1.5 z-10 w-full justify-between">
           <span className="font-display text-[9px] tracking-wider text-palace-gold font-black uppercase">
             Symmetrical Top-down Map
@@ -2860,7 +2860,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
 
           {/* Modal Container Card (covers ~80% of screen) */}
           <div
-            className="relative w-[92%] max-w-5xl h-[85vh] bg-[#1C1510]/98 border-2 border-palace-gold/35 rounded-lg shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden align-top transition-all duration-300 animate-scaleIn"
+            className="central-dossier-modal relative w-[92%] max-w-5xl h-[85vh] bg-[#1C1510]/98 border-2 border-palace-gold/35 rounded-lg shadow-[0_25px_60px_rgba(0,0,0,0.95)] flex flex-col overflow-hidden align-top transition-all duration-300 animate-scaleIn"
             style={{
               maxHeight: "90vh",
             }}
@@ -3552,7 +3552,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
       {!panelOpen && (
         <button
           onClick={() => setPanelOpen(true)}
-          className="fixed top-6 right-6 z-40 px-4.5 py-2.5 bg-palace-stone/95 border border-palace-gold/30 hover:border-white text-palace-gold-bright hover:text-[#FAF3E0] rounded shadow-[0_12px_40px_rgba(0,0,0,0.9)] hidden md:flex items-center gap-2 cursor-pointer select-none transition-all uppercase tracking-wider font-accent text-xs font-bold"
+          className="desktop-hud-inspect fixed top-6 right-6 z-40 px-4.5 py-2.5 bg-palace-stone/95 border border-palace-gold/30 hover:border-white text-palace-gold-bright hover:text-[#FAF3E0] rounded shadow-[0_12px_40px_rgba(0,0,0,0.9)] items-center gap-2 cursor-pointer select-none transition-all uppercase tracking-wider font-accent text-xs font-bold"
         >
           <BookOpen className="w-4.5 h-4.5" />
           <span>Inspect Chamber Dossier</span>
@@ -3642,7 +3642,7 @@ export const PalaceGame: React.FC<PalaceGameProps> = ({ currentRoom, onRoomChang
       )}
 
       {/* --- MOBILE FLOATING BOTTOM HUD --- */}
-      <div className="fixed bottom-6 left-4 right-4 z-40 md:hidden flex justify-between gap-2.5 pointer-events-auto">
+      <div className="mobile-hud-bar fixed bottom-6 left-4 right-4 z-40 justify-between gap-2.5 pointer-events-auto">
         <button
           onClick={() => setPanelOpen(true)}
           className="flex-1 py-3.5 px-3 bg-[#1C1510]/95 border border-palace-gold/30 hover:border-palace-gold rounded font-accent uppercase text-[10.5px] font-extrabold tracking-widest text-palace-gold-bright flex items-center justify-center gap-1.5 shadow-2xl backdrop-blur-md cursor-pointer select-none active:scale-95 transition-all"

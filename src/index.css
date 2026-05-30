@@ -228,3 +228,44 @@ body {
 .animate-slideUp {
   animation: slideUp 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+/* Custom Responsive Overlays to support Landscape Mobile & Tablets */
+@media (max-width: 1024px) or (max-height: 640px) {
+  .desktop-hud-sidebar {
+    display: none !important;
+  }
+  .desktop-hud-minimap {
+    display: none !important;
+  }
+  .desktop-hud-inspect {
+    display: none !important;
+  }
+  .mobile-hud-bar {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 1025px) and (min-height: 641px) {
+  .desktop-hud-sidebar {
+    display: flex !important;
+  }
+  .desktop-hud-minimap {
+    display: flex !important;
+  }
+  .desktop-hud-inspect {
+    display: flex !important;
+  }
+  .mobile-hud-bar {
+    display: none !important;
+  }
+}
+
+/* Landscape mobile sizing for detailed cards overlay modal */
+@media (max-height: 600px) {
+  .central-dossier-modal {
+    height: 94vh !important;
+    max-height: 94vh !important;
+    width: 96% !important;
+  }
+}
+
